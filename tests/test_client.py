@@ -134,3 +134,9 @@ def test_setting_an_account_up_is_not_in_the_sdk():
 
 def test_the_key_never_shows_in_repr():
     assert "srp_secret" not in repr(SerperService(URL, "srp_secret"))
+
+
+def test_pulse_asks_the_service(fake, serper):
+    fake.answer = Answer(200, {"turn": "production", "workers": []})
+    assert serper.pulse() == {"turn": "production", "workers": []}
+    assert (fake[0]["method"], fake[0]["url"], fake[0]["headers"]) == ("GET", URL + "/pulse", KEY)

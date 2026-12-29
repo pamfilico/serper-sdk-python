@@ -84,7 +84,8 @@ Grouped as the service's routes are; each returns the service's JSON as plain di
 
 | Method | Route | Gives |
 |---|---|---|
-| `health()` | `GET /health` | `{"ok": true}`; needs no key |
+| `health()` | `GET /health` | `{"status": "ok", "service": "serper"}`; needs no key |
+| `pulse()` | `GET /pulse` | is the work moving: workers, what waits, what finished |
 | `account.me()` | `GET /me` | the user and the key in use |
 | `apps.list()` · `apps.get(id)` | `GET /apps` · `/apps/{id}` | the apps within reach, with their environments |
 | `keys.list()` | `GET /keys` | the keys within reach, by prefix |
@@ -244,6 +245,13 @@ from serper_sdk import Item
 
 item: Item = {"key": "term-91ab:places:p1-5", "input": {"q": "car rental Valletta", "gl": "mt"}}
 ```
+
+## Is the work moving?
+
+`pulse()` answers with totals of the whole service: the workers seen in the last 90 seconds, what waits and since when,
+what finished in the last hour, webhooks that could not be delivered, and paused providers. `health` only says the API
+is up. Send a free `echo` item with `user_id` `"pulse"` now and then: it is counted apart, under `test`, and deleted
+after a day.
 
 ## Errors
 

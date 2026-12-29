@@ -3,6 +3,7 @@
     serper = SerperService(api_url="https://<your Serper service>", api_key="srp_…")
 
     serper.health()                                     the only route that needs no key
+    serper.pulse()                                      is the work moving: workers, what waits, what finished
     serper.account.me()
     serper.apps.list() · get(id)
     serper.keys.list()
@@ -73,7 +74,7 @@ class SerperService:
                                  status=response.status_code, detail=detail)
 
     def health(self) -> dict:
-        """{"ok": true, …} when the service is up. Needs no key."""
+        """{"status": "ok", "service": "serper"} when the service is up. Needs no key."""
         try:
             response = requests.get(f"{self.api_url}/health", timeout=self.timeout)
         except requests.RequestException as error:
@@ -81,3 +82,10 @@ class SerperService:
         if response.status_code != 200:
             raise SerperServiceError(f"GET /health: HTTP {response.status_code}", status=response.status_code)
         return response.json()
+
+    def pulse(self) -> dict:
+        """Is the work moving? Totals of the whole service: ``turn`` (whose workers take the work), ``workers`` seen in
+        the last 90 s, ``works`` (waiting, oldest_waiting_at, running, done_last_hour, failed_last_hour,
+        last_finished_at, …), ``webhooks`` not delivered, ``paused_providers``, and ``test`` (works sent with
+        user_id "pulse", counted apart and deleted after a day)."""
+        return self.request("GET", "/pulse")
