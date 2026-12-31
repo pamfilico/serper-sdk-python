@@ -4,6 +4,10 @@ Versions are git tags (`vX.Y.Z`); install one with
 `poetry add "git+https://github.com/pamfilico/serper-sdk-python.git#vX.Y.Z"`. The version is also in
 `pyproject.toml` and `serper_sdk.__version__`: change all three together.
 
+## v0.4.0
+
+- `works.waiting(...)`: what is not searched yet, filtered, a page at a time, with the total.
+
 ## v0.3.0
 
 - `pulse()`: is the work moving (workers alive, what waits, what finished, webhooks not delivered).

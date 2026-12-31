@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "serper-sdk-python"
-version = "0.3.0"
+version = "0.4.0"
 description = "Python SDK for the Serper service — post search terms, get Google Places and web search results back by webhook, each term searched once"
 readme = "README.md"
 license = {text = "MIT"}

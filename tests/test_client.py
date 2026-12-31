@@ -140,3 +140,10 @@ def test_pulse_asks_the_service(fake, serper):
     fake.answer = Answer(200, {"turn": "production", "workers": []})
     assert serper.pulse() == {"turn": "production", "workers": []}
     assert (fake[0]["method"], fake[0]["url"], fake[0]["headers"]) == ("GET", URL + "/pulse", KEY)
+
+
+def test_what_waits(fake, serper):
+    fake.answer = Answer(200, {"works": [], "total": 0, "page": 1, "page_size": 25})
+    assert serper.works.waiting(user_id="c-1", kind="places", search="malta")["total"] == 0
+    assert (fake[0]["method"], fake[0]["url"]) == ("GET", URL + "/works/waiting")
+    assert fake[0]["params"] == {"user_id": "c-1", "kind": "places", "search": "malta", "page": 1, "page_size": 25}

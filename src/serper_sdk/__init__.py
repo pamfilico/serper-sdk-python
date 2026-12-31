@@ -5,4 +5,4 @@ from serper_sdk.types import (Item, PlaceRow, Receipt, Refusal, SearchRow, TermI
 
 __all__ = ["SerperService", "SerperServiceError", "Item", "TermInput", "Receipt", "Refusal", "Work", "TermResult",
            "PlaceRow", "SearchRow"]
-__version__ = "0.3.0"
+__version__ = "0.4.0"

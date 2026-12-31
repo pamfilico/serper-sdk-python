@@ -113,6 +113,14 @@ class Works(_Namespace):
             if not after:
                 return
 
+    def waiting(self, user_id: str | None = None, kind: str | None = None, state: str | None = None,
+                search: str | list[str] | None = None, page: int = 1, page_size: int = 25) -> dict:
+        """What is not searched yet, the longest waiting first: {"works": [...], "total": 41, "page": 1, "page_size":
+        25}. ``user_id``: your own user on the batch; ``search``: any of these in the input or the metadata."""
+        params = {"user_id": user_id, "kind": kind, "state": state, "search": search or None, "page": page,
+                  "page_size": page_size}
+        return self._call("GET", "/works/waiting", params=_without_empty(params))
+
     def get(self, work_id: str) -> Work:
         """One work in full: key, metadata, input, result, attempts, and its parts (each page serper.dev answered)."""
         return self._call("GET", f"/works/{work_id}")
